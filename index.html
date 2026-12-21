@@ -686,8 +686,8 @@
             const fileId = extractGoogleDriveFileId(url);
             if (!fileId) return [url];
             return [
-                `https://drive.google.com/thumbnail?id=${fileId}&sz=${size}`,
                 `https://lh3.googleusercontent.com/d/${fileId}=${size}`,
+                `https://drive.google.com/thumbnail?id=${fileId}&sz=${size}`,
                 `https://drive.google.com/uc?export=view&id=${fileId}`
             ];
         }
