@@ -1832,6 +1832,7 @@
 
             const handleSubmitApplication = async (e) => {
                 e.preventDefault();
+                if (isSubmitting) return;
                 const roundStatus = getRoundEffectiveStatus(currentRound, Date.now());
                 if (!roundStatus.isOpen && !rejectedAppToEdit) {
                     setStatusPopup({
@@ -3309,23 +3310,32 @@
                                             </span>
                                         </label>
 
-                                        <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
-                                            <button
-                                                type="button"
-                                                onClick={() => setActiveTab('PORTAL')}
-                                                className="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs"
-                                            >
-                                                ← กลับหน้าหลัก
-                                            </button>
-                                            <button
-                                                type="submit"
-                                                disabled={isSubmitting}
-                                                className="px-8 py-3.5 rounded-xl bg-bkp-navy hover:bg-bkp-blue disabled:opacity-60 text-amber-300 font-extrabold text-sm shadow-xl transition"
-                                            >
-                                                {isSubmitting ? '⏳ กำลังบันทึกข้อมูล...' : (rejectedAppToEdit ? '💾 บันทึกการแก้ไขและส่งตรวจสอบใหม่' : '🚀 ยืนยันและส่งใบสมัครเรียน')}
-                                            </button>
+                                       <div className="space-y-2 pt-2">
+                                            <div className="flex flex-wrap items-center justify-end gap-3">
+                                                <button
+                                                    type="button"
+                                                    disabled={isSubmitting}
+                                                    onClick={() => setActiveTab('PORTAL')}
+                                                    className="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-50 text-slate-700 font-bold text-xs"
+                                                >
+                                                    ← กลับหน้าหลัก
+                                                </button>
+                                                <button
+                                                    type="submit"
+                                                    disabled={isSubmitting || Boolean(loadingPopup)}
+                                                    className="px-8 py-3.5 rounded-xl bg-bkp-navy hover:bg-bkp-blue disabled:opacity-60 disabled:cursor-not-allowed text-amber-300 font-extrabold text-sm shadow-xl transition"
+                                                >
+                                                    {isSubmitting
+                                                        ? '⏳ กำลังบันทึกและอัปโหลดไฟล์...'
+                                                        : loadingPopup
+                                                            ? '⏳ กำลังประมวลผลไฟล์เอกสาร...'
+                                                            : (rejectedAppToEdit ? '💾 บันทึกการแก้ไขและส่งตรวจสอบใหม่' : '🚀 ยืนยันและส่งใบสมัครเรียน')}
+                                                </button>
+                                            </div>
+                                            <p className="text-right text-[11px] text-amber-700 font-semibold">
+                                                ⚠️ กรุณากดส่งเพียงครั้งเดียว และรอจนกว่าระบบจะแสดงเลขที่ใบสมัคร ห้ามปิดหน้าต่างหรือกดย้อนกลับระหว่างอัปโหลดไฟล์
+                                            </p>
                                         </div>
-                                    </div>
                                 </form>
                             </div>
                         )}
